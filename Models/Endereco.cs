@@ -29,6 +29,7 @@ public class Endereco
 
     [Required(ErrorMessage = "A UF é obrigatória.")]
     [StringLength(2, MinimumLength = 2, ErrorMessage = "A UF deve conter 2 caracteres.")]
+    [RegularExpression(@"^[A-Za-z]{2}$", ErrorMessage = "A UF deve conter apenas letras.")]
     [Display(Name = "UF")]
     public string Uf { get; set; } = string.Empty;
 
@@ -40,4 +41,3 @@ public class Endereco
     public int UsuarioId { get; set; }
     public Usuario? Usuario { get; set; }
 }
-

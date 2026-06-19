@@ -29,13 +29,20 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         buscarCepButton.disabled = true;
+        buscarCepButton.setAttribute("aria-busy", "true");
         buscarCepButton.textContent = "Buscando...";
 
         try {
             const response = await fetch(`/Enderecos/BuscarCep?cep=${encodeURIComponent(cep)}`, {
                 headers: { "Accept": "application/json" }
             });
-            const data = await response.json();
+            let data;
+
+            try {
+                data = await response.json();
+            } catch {
+                throw new Error("A consulta ao CEP retornou uma resposta inválida.");
+            }
 
             if (!response.ok) {
                 throw new Error(data.message || "Não foi possível consultar o CEP.");
@@ -46,10 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("Bairro").value = data.bairro || "";
             document.getElementById("Cidade").value = data.cidade || "";
             document.getElementById("Uf").value = data.uf || "";
-
-            if (data.complemento) {
-                document.getElementById("Complemento").value = data.complemento;
-            }
+            document.getElementById("Complemento").value = data.complemento || "";
 
             feedback.textContent = "CEP encontrado. Complete o número do endereço.";
             feedback.className = "field-success";
@@ -59,6 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
             feedback.className = "field-error";
         } finally {
             buscarCepButton.disabled = false;
+            buscarCepButton.removeAttribute("aria-busy");
             buscarCepButton.textContent = "Buscar CEP";
         }
     });
