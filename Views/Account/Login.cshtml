@@ -4,34 +4,64 @@
 }
 
 <section class="login-page">
-    <div class="login-card card border-0 shadow-lg">
-        <div class="card-body p-4 p-sm-5">
-        <h1 class="h3 fw-bold mb-2">Gerenciador de Endereços</h1>
-        <p class="text-secondary mb-4">Entre com suas credenciais para continuar.</p>
+    <div class="login-showcase">
+        <div class="login-showcase__content">
+            <span class="login-showcase__eyebrow">Sistema de endereços</span>
+            <h1>Organize seus endereços com simplicidade.</h1>
+            <p>Cadastre, consulte e mantenha seus dados em um único lugar, com busca rápida pelo CEP.</p>
 
-        @if (TempData["SuccessMessage"] is string successMessage)
-        {
-            <div class="alert alert-success" role="alert">@successMessage</div>
-        }
+            <ul class="login-benefits" aria-label="Recursos disponíveis">
+                <li><span aria-hidden="true">✓</span> Cadastro e edição de endereços</li>
+                <li><span aria-hidden="true">✓</span> Consulta integrada ao ViaCEP</li>
+                <li><span aria-hidden="true">✓</span> Exportação dos dados em CSV</li>
+            </ul>
+        </div>
+        <span class="shape shape--circle" aria-hidden="true"></span>
+        <span class="shape shape--diamond" aria-hidden="true"></span>
+        <span class="shape shape--wave" aria-hidden="true"></span>
+    </div>
 
-        <form asp-action="Login" method="post">
-            <input asp-for="ReturnUrl" type="hidden" />
-            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
-
-            <div class="mb-3">
-                <label asp-for="Usuario" class="form-label"></label>
-                <input asp-for="Usuario" class="form-control" autocomplete="username" autofocus />
-                <span asp-validation-for="Usuario" class="text-danger"></span>
+    <div class="login-panel">
+        <div class="login-card">
+            <div class="login-brand">
+                <span class="login-brand__mark" aria-hidden="true">GE</span>
+                <span>
+                    <strong>Gerenciador</strong>
+                    <small>de Endereços</small>
+                </span>
             </div>
 
-            <div class="mb-4">
-                <label asp-for="Senha" class="form-label"></label>
-                <input asp-for="Senha" class="form-control" autocomplete="current-password" />
-                <span asp-validation-for="Senha" class="text-danger"></span>
+            <div class="login-heading">
+                <span class="section-eyebrow">Acesso seguro</span>
+                <h2>Bem-vindo</h2>
+                <p>Entre com suas credenciais para continuar.</p>
             </div>
 
-            <button class="btn btn-primary w-100" type="submit">Entrar</button>
-        </form>
+            @if (TempData["SuccessMessage"] is string successMessage)
+            {
+                <div class="app-alert app-alert--success" role="alert">@successMessage</div>
+            }
+
+            <form asp-action="Login" method="post">
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+
+                <div class="form-field mb-3">
+                    <label asp-for="Usuario" class="form-label"></label>
+                    <input asp-for="Usuario" class="form-control form-control-lg" autocomplete="username" placeholder="Digite seu usuário" autofocus />
+                    <span asp-validation-for="Usuario" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-field mb-4">
+                    <label asp-for="Senha" class="form-label"></label>
+                    <input asp-for="Senha" class="form-control form-control-lg" autocomplete="current-password" placeholder="Digite sua senha" />
+                    <span asp-validation-for="Senha" class="field-validation-error"></span>
+                </div>
+
+                <button class="btn app-btn-primary app-btn-lg w-100" type="submit">Entrar</button>
+            </form>
+
+            <p class="login-security-note">Sua sessão é protegida por autenticação segura.</p>
         </div>
     </div>
 </section>

@@ -3,18 +3,25 @@
     ViewData["Title"] = "Novo Endereço";
 }
 
-<div class="form-page card border-0 shadow-sm">
-    <div class="card-body p-4">
-    <h1 class="h3">Novo Endereço</h1>
-    <p class="text-secondary">Preencha manualmente ou use o CEP para completar os dados.</p>
+<div class="page-shell page-shell--narrow">
+    <a class="back-link" asp-action="Index">← Voltar para endereços</a>
 
-    <form asp-action="Create" method="post">
-        <partial name="_EnderecoForm" model="Model" />
-        <div class="form-actions d-flex gap-2 mt-4">
-            <button class="btn btn-primary" type="submit">Salvar</button>
-            <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    <div class="form-page surface-card">
+        <div class="form-page__header">
+            <span class="section-eyebrow">Novo cadastro</span>
+            <h1>Novo Endereço</h1>
+            <p>Preencha manualmente ou use o CEP para completar os dados.</p>
         </div>
-    </form>
+
+        <form asp-action="Create" method="post">
+            <div class="form-page__body">
+                <partial name="_EnderecoForm" model="Model" />
+            </div>
+            <div class="form-page__footer">
+                <a class="btn app-btn-ghost" asp-action="Index">Cancelar</a>
+                <button class="btn app-btn-primary" type="submit">Salvar Endereço</button>
+            </div>
+        </form>
     </div>
 </div>
 
