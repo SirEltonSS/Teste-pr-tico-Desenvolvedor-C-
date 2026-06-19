@@ -53,6 +53,33 @@ public class ViaCepServiceTests
         Assert.Equal("CEP não encontrado.", resultado.MensagemErro);
     }
 
+    [Fact]
+    public async Task BuscarAsync_DeveTratarFalhaDeConexao()
+    {
+        var handler = new StubHttpMessageHandler(_ => throw new HttpRequestException());
+        var service = CriarService(handler);
+
+        var resultado = await service.BuscarAsync("58000000");
+
+        Assert.False(resultado.Sucesso);
+        Assert.Equal("Não foi possível conectar ao ViaCEP. Tente novamente.", resultado.MensagemErro);
+    }
+
+    [Fact]
+    public async Task BuscarAsync_DeveTratarRespostaInvalida()
+    {
+        var handler = new StubHttpMessageHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent("conteúdo inválido", Encoding.UTF8, "application/json")
+        });
+        var service = CriarService(handler);
+
+        var resultado = await service.BuscarAsync("58000000");
+
+        Assert.False(resultado.Sucesso);
+        Assert.Equal("A consulta do CEP retornou uma resposta inválida.", resultado.MensagemErro);
+    }
+
     private static ViaCepService CriarService(HttpMessageHandler handler)
     {
         var client = new HttpClient(handler) { BaseAddress = new Uri("https://viacep.com.br/") };

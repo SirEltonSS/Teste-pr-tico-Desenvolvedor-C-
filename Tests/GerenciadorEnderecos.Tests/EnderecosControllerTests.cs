@@ -44,6 +44,38 @@ public class EnderecosControllerTests
     }
 
     [Fact]
+    public async Task Edit_NaoDeveAlterarEnderecoDeOutroUsuario()
+    {
+        await using var context = CriarContext();
+        var endereco = CriarEndereco(2, "Rua Protegida");
+        context.Enderecos.Add(endereco);
+        await context.SaveChangesAsync();
+        var controller = CriarController(context, 1);
+        var alteracao = CriarEndereco(1, "Rua Alterada");
+        alteracao.Id = endereco.Id;
+
+        var resultado = await controller.Edit(endereco.Id, alteracao);
+
+        Assert.IsType<NotFoundResult>(resultado);
+        Assert.Equal("Rua Protegida", (await context.Enderecos.FindAsync(endereco.Id))!.Logradouro);
+    }
+
+    [Fact]
+    public async Task Delete_NaoDeveExcluirEnderecoDeOutroUsuario()
+    {
+        await using var context = CriarContext();
+        var endereco = CriarEndereco(2, "Rua Protegida");
+        context.Enderecos.Add(endereco);
+        await context.SaveChangesAsync();
+        var controller = CriarController(context, 1);
+
+        var resultado = await controller.DeleteConfirmed(endereco.Id);
+
+        Assert.IsType<NotFoundResult>(resultado);
+        Assert.NotNull(await context.Enderecos.FindAsync(endereco.Id));
+    }
+
+    [Fact]
     public async Task Create_DeveVincularEnderecoAoUsuarioLogado()
     {
         await using var context = CriarContext();
@@ -125,4 +157,3 @@ public class EnderecosControllerTests
         }
     }
 }
-
