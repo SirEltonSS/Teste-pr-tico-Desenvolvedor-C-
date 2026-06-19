@@ -1,0 +1,23 @@
+@model Endereco
+@{
+    ViewData["Title"] = "Novo Endereço";
+}
+
+<div class="form-page card border-0 shadow-sm">
+    <div class="card-body p-4">
+    <h1 class="h3">Novo Endereço</h1>
+    <p class="text-secondary">Preencha manualmente ou use o CEP para completar os dados.</p>
+
+    <form asp-action="Create" method="post">
+        <partial name="_EnderecoForm" model="Model" />
+        <div class="form-actions d-flex gap-2 mt-4">
+            <button class="btn btn-primary" type="submit">Salvar</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+        </div>
+    </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

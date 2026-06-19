@@ -1,0 +1,25 @@
+@model Endereco
+@{
+    ViewData["Title"] = "Detalhes do Endereço";
+}
+
+<div class="details-page card border-0 shadow-sm">
+    <div class="card-body p-4">
+    <h1 class="h3 mb-4">Detalhes do Endereço</h1>
+
+    <dl class="details-list">
+        <div><dt>CEP</dt><dd>@Model.Cep</dd></div>
+        <div><dt>Logradouro</dt><dd>@Model.Logradouro</dd></div>
+        <div><dt>Número</dt><dd>@Model.Numero</dd></div>
+        <div><dt>Complemento</dt><dd>@(Model.Complemento ?? "Não informado")</dd></div>
+        <div><dt>Bairro</dt><dd>@Model.Bairro</dd></div>
+        <div><dt>Cidade</dt><dd>@Model.Cidade</dd></div>
+        <div><dt>UF</dt><dd>@Model.Uf</dd></div>
+    </dl>
+
+    <div class="form-actions d-flex gap-2 mt-4">
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+        <a class="btn btn-outline-secondary" asp-action="Index">Voltar</a>
+    </div>
+    </div>
+</div>
