@@ -2,14 +2,22 @@ bin/
 obj/
 .vs/
 .vscode/
+.idea/
 .tools/
 .dotnet-home/
 .nuget/
 .appdata/
+artifacts/
+TestResults/
 *.user
 *.suo
+*.log
+*.coverage
+*.coveragexml
+*.nupkg
 *.db
 *.mdf
 *.ldf
+appsettings.Local.json
 tmp/
 Teste_Dev_CSharp 1.pdf
