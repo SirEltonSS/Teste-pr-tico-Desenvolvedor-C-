@@ -1,0 +1,144 @@
+html {
+    font-size: 16px;
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: #243046;
+}
+
+.navbar .container {
+    min-height: 48px;
+}
+
+.login-main {
+    min-height: 100vh;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 50%, #e9f2ff 100%);
+}
+
+.login-card {
+    width: min(100%, 430px);
+    border-radius: 1rem;
+}
+
+.form-page,
+.details-page,
+.delete-page {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.form-field {
+    min-width: 0;
+}
+
+.full-width,
+.cep-field {
+    grid-column: 1 / -1;
+}
+
+.uf-field {
+    max-width: 120px;
+}
+
+.input-action {
+    display: flex;
+    gap: .5rem;
+}
+
+.input-action .form-control {
+    max-width: 220px;
+}
+
+.field-error,
+.field-success {
+    margin-top: .35rem;
+    font-size: .875rem;
+}
+
+.field-error {
+    color: #b42318;
+}
+
+.field-success {
+    color: #067647;
+}
+
+.details-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+}
+
+.details-list div {
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: .5rem;
+}
+
+.details-list dt {
+    color: #667085;
+    font-size: .85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.details-list dd {
+    margin: .25rem 0 0;
+}
+
+.delete-summary {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding: 1rem;
+    border-radius: .5rem;
+    background: #fff5f5;
+}
+
+.table th,
+.table td {
+    padding: .9rem 1rem;
+}
+
+.table-actions .btn {
+    margin: .1rem;
+}
+
+@media (max-width: 640px) {
+    .form-grid,
+    .details-list {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width,
+    .cep-field {
+        grid-column: auto;
+    }
+
+    .input-action {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .input-action .form-control {
+        max-width: none;
+    }
+}
