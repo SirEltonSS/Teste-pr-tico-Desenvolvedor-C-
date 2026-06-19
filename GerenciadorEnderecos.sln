@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GerenciadorEnderecos", "GerenciadorEnderecos.csproj", "{54F60173-DC31-4C89-AA99-476FB2A668C8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{7B92C505-C83A-494B-8B7A-BB4B56654E2A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GerenciadorEnderecos.Tests", "Tests\GerenciadorEnderecos.Tests\GerenciadorEnderecos.Tests.csproj", "{5041EA48-DCAA-456B-BD75-5A8820A15D9C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{54F60173-DC31-4C89-AA99-476FB2A668C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{54F60173-DC31-4C89-AA99-476FB2A668C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{54F60173-DC31-4C89-AA99-476FB2A668C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{54F60173-DC31-4C89-AA99-476FB2A668C8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5041EA48-DCAA-456B-BD75-5A8820A15D9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5041EA48-DCAA-456B-BD75-5A8820A15D9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5041EA48-DCAA-456B-BD75-5A8820A15D9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5041EA48-DCAA-456B-BD75-5A8820A15D9C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5041EA48-DCAA-456B-BD75-5A8820A15D9C} = {7B92C505-C83A-494B-8B7A-BB4B56654E2A}
+	EndGlobalSection
+EndGlobal

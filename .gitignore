@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.vscode/
+.tools/
+.dotnet-home/
+.nuget/
+.appdata/
+*.user
+*.suo
+*.db
+*.mdf
+*.ldf
+tmp/
+Teste_Dev_CSharp 1.pdf
