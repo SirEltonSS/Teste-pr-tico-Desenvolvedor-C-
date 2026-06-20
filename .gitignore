@@ -20,4 +20,5 @@ TestResults/
 *.ldf
 appsettings.Local.json
 tmp/
+/output/
 Teste_Dev_CSharp 1.pdf
