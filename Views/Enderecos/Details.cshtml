@@ -8,7 +8,9 @@
 
     <div class="details-page surface-card">
         <div class="details-hero">
-            <span class="details-hero__icon" aria-hidden="true">⌖</span>
+            <span class="details-hero__icon" aria-hidden="true">
+                <partial name="_BrandIcon" />
+            </span>
             <div>
                 <span class="section-eyebrow">Endereço cadastrado</span>
                 <h1>@Model.Logradouro, @Model.Numero</h1>
@@ -30,5 +32,4 @@
             <a class="btn app-btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar Endereço</a>
         </div>
     </div>
-</div>
 </div>

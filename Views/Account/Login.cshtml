@@ -4,65 +4,83 @@
 }
 
 <section class="login-page">
-    <div class="login-showcase">
-        <div class="login-showcase__content">
-            <span class="login-showcase__eyebrow">Sistema de endereços</span>
-            <h1>Organize seus endereços com simplicidade.</h1>
-            <p>Cadastre, consulte e mantenha seus dados em um único lugar, com busca rápida pelo CEP.</p>
-
-            <ul class="login-benefits" aria-label="Recursos disponíveis">
-                <li><span aria-hidden="true">✓</span> Cadastro e edição de endereços</li>
-                <li><span aria-hidden="true">✓</span> Consulta integrada ao ViaCEP</li>
-                <li><span aria-hidden="true">✓</span> Exportação dos dados em CSV</li>
-            </ul>
-        </div>
-        <span class="shape shape--circle" aria-hidden="true"></span>
-        <span class="shape shape--diamond" aria-hidden="true"></span>
-        <span class="shape shape--wave" aria-hidden="true"></span>
+    <div class="login-decoration" aria-hidden="true">
+        <span class="login-geometry login-geometry--one"></span>
+        <span class="login-geometry login-geometry--two"></span>
+        <svg class="login-network" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M105 480 280 355l180 86 164-215 178 126 205-124" />
+                <path d="M184 205 362 286l193-96 181 210 220 75" />
+                <path d="M280 355v190m180-104V265m342 87v190" />
+            </g>
+            <g fill="currentColor">
+                <circle cx="105" cy="480" r="7" /><circle cx="280" cy="355" r="7" />
+                <circle cx="460" cy="441" r="7" /><circle cx="624" cy="226" r="7" />
+                <circle cx="802" cy="352" r="7" /><circle cx="1007" cy="228" r="7" />
+                <circle cx="184" cy="205" r="5" /><circle cx="362" cy="286" r="5" />
+                <circle cx="555" cy="190" r="5" /><circle cx="736" cy="400" r="5" />
+                <circle cx="956" cy="475" r="5" />
+            </g>
+        </svg>
+        <span class="login-pin login-pin--one">●</span>
+        <span class="login-pin login-pin--two">●</span>
+        <span class="login-pin login-pin--three">●</span>
     </div>
 
-    <div class="login-panel">
-        <div class="login-card">
-            <div class="login-brand">
-                <span class="login-brand__mark" aria-hidden="true">GE</span>
-                <span>
-                    <strong>Gerenciador</strong>
-                    <small>de Endereços</small>
-                </span>
-            </div>
-
-            <div class="login-heading">
-                <span class="section-eyebrow">Acesso seguro</span>
-                <h2>Bem-vindo</h2>
-                <p>Entre com suas credenciais para continuar.</p>
-            </div>
-
-            @if (TempData["SuccessMessage"] is string successMessage)
-            {
-                <div class="app-alert app-alert--success" role="alert">@successMessage</div>
-            }
-
-            <form asp-action="Login" method="post">
-                <input asp-for="ReturnUrl" type="hidden" />
-                <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
-
-                <div class="form-field mb-3">
-                    <label asp-for="Usuario" class="form-label"></label>
-                    <input asp-for="Usuario" class="form-control form-control-lg" autocomplete="username" placeholder="Digite seu usuário" autofocus />
-                    <span asp-validation-for="Usuario" class="field-validation-error"></span>
-                </div>
-
-                <div class="form-field mb-4">
-                    <label asp-for="Senha" class="form-label"></label>
-                    <input asp-for="Senha" class="form-control form-control-lg" autocomplete="current-password" placeholder="Digite sua senha" />
-                    <span asp-validation-for="Senha" class="field-validation-error"></span>
-                </div>
-
-                <button class="btn app-btn-primary app-btn-lg w-100" type="submit">Entrar</button>
-            </form>
-
-            <p class="login-security-note">Sua sessão é protegida por autenticação segura.</p>
+    <div class="login-card">
+        <div class="login-brand">
+            <span class="login-brand__mark" aria-hidden="true">
+                <partial name="_BrandIcon" />
+            </span>
+            <span>
+                <strong>Gerenciador</strong>
+                <small>de Endereços</small>
+            </span>
         </div>
+
+        <div class="login-heading">
+            <h1>Acesse sua conta</h1>
+            <p>Entre para gerenciar seus endereços.</p>
+        </div>
+
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <div class="app-alert app-alert--success" role="alert">@successMessage</div>
+        }
+
+        <form asp-action="Login" method="post">
+            <input asp-for="ReturnUrl" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+
+            <div class="form-field mb-3">
+                <label asp-for="Usuario" class="form-label"></label>
+                <div class="login-input">
+                    <span class="login-input__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4.5 20c.8-4 3.3-6 7.5-6s6.7 2 7.5 6" /></svg>
+                    </span>
+                    <input asp-for="Usuario" class="form-control form-control-lg" autocomplete="username" placeholder="Digite seu usuário" autofocus />
+                </div>
+                <span asp-validation-for="Usuario" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-field mb-4">
+                <label asp-for="Senha" class="form-label"></label>
+                <div class="login-input">
+                    <span class="login-input__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                    </span>
+                    <input asp-for="Senha" class="form-control form-control-lg" autocomplete="current-password" placeholder="Digite sua senha" />
+                </div>
+                <span asp-validation-for="Senha" class="field-validation-error"></span>
+            </div>
+
+            <button class="btn app-btn-primary app-btn-lg w-100" type="submit">Entrar</button>
+        </form>
+
+        <p class="login-security-note">
+            <span aria-hidden="true">●</span>
+            Acesso protegido por autenticação segura
+        </p>
     </div>
 </section>
 
